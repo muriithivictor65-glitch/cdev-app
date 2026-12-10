@@ -1,0 +1,5 @@
+/* OFFICIAL deadlines, resources and notes shown to every student (read-only for them).
+   Add a deadline like: {"title":"CAT 1","unit":1,"type":"CAT","date":"2027-01-15"}
+   unit = position in the unit list: 0 ANSC 359, 1 CDEV 318, 2 HORT 311, 3 AGHE 336, 4 CDEV 314, 5 SOCI 302, 6 CDEV 351, 7 AGED 331 */
+var OFFICIAL={"deadlines":[
+{"title": "ANSC 359 exam, 12:00-2:00 PM, B5", "unit": 0, "type": "Exam", "date": "2027-01-19"}, {"title": "CDEV 318 exam, 12:00-2:00 PM, ED10", "unit": 1, "type": "Exam", "date": "2027-01-21"}, {"title": "HORT 311 exam, 3:00-5:00 PM, NPL 2B", "unit": 2, "type": "Exam", "date": "2027-01-21"}, {"title": "AGHE 336 exam, 8:30-10:30 AM, ED27", "unit": 3, "type": "Exam", "date": "2027-01-22"}, {"title": "CDEV 314 exam, 12:00-2:00 PM, ED10", "unit": 4, "type": "Exam", "date": "2027-01-25"}, {"title": "SOCI 302 exam, 3:00-5:00 PM, B1", "unit": 5, "type": "Exam", "date": "2027-01-26"}, {"title": "CDEV 351 exam, 8:30-10:30 AM, ED10", "unit": 6, "type": "Exam", "date": "2027-01-27"}],"resources":[],"notes":[]};
