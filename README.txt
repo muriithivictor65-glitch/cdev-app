@@ -26,3 +26,6 @@ VERSION 4: cream / ink / burnt orange theme (styles.css, top of file). Revise ta
 ADMIN UPLOADS: Admin tab > Add a note from a file (.docx .pptx .pdf .txt) > Publish to class. Publishing writes data.json in the
 repository using the admin's GitHub token (see the Admin tab for the one-time steps). data.json is the shared file; upload it once
 (it is in this folder) so the file exists. Students never need to touch GitHub.
+
+VERSION 7: Library (past papers, assignments, videos), Quiz tab, exam countdown, today's classes with per-class alarm, deadline checkboxes.
+When updating GitHub, upload every file EXCEPT data.json once admins have published.

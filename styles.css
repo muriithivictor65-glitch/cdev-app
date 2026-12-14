@@ -102,3 +102,8 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .sk h3{margin:0 0 4px;font-size:1rem}.sk p{margin:0 0 6px;color:var(--mute);font-size:.9rem}
 .cp{display:inline-block;font-size:.75rem;padding:2px 9px;margin:3px 4px 0 0;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
 .about .stats{margin:10px 0 14px}
+
+.chip.on{background:var(--acc);color:var(--accink)}#rchips{margin:8px 0 2px}
+.item.done h3{text-decoration:line-through;opacity:.6}
+.qo{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:12px;line-height:1.35}
+.qo.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}.qo.bad{background:#c0392b;color:#fff;border-color:#c0392b}

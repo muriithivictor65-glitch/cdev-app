@@ -111,8 +111,8 @@ function pt(t){var m=/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec
 var AL={},ring=null,_b=window.beep;
 window.beep=function(n){try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}_b(n)};
 document.addEventListener('click',function(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}});
-function cands(){var now=new Date(),td=ds(0),dow=(now.getDay()+6)%7,out=[];
- TT().forEach(function(x,i){if(x.d===dow&&x.s){var p=x.s.split(':');out.push({k:'c'+td+i+x.s,t:+p[0]*60+ +p[1],l:'Class: '+x.u+' at '+x.s+(x.r?' ('+x.r+')':'')})}});
+function cands(){var now=new Date(),td=ds(0),dow=(now.getDay()+6)%7,out=[],off=ld('cdev-aloff-'+reg(),{});
+ TT().forEach(function(x,i){if(x.d===dow&&x.s&&!off[x.u+'|'+x.d+'|'+x.s]){var p=x.s.split(':');out.push({k:'c'+td+i+x.s,t:+p[0]*60+ +p[1],l:'Class: '+x.u+' at '+x.s+(x.r?' ('+x.r+')':'')})}});
  if(window.CDEV)CDEV.S.d.deadlines.forEach(function(d,i){if(d.date===td){var m=pt(d.title);if(m!==null)out.push({k:'e'+td+i,t:m,l:d.title})}});return out}
 function stopRing(){if(ring){clearInterval(ring.iv);ring=null}var b=$('alarm');if(b)b.hidden=true}
 function tick(){if(!ring||Date.now()>ring.until){stopRing();return}beep(3)}
@@ -141,5 +141,27 @@ window.renAsk=function(){var h='<div class="card"><h2>Ask your notes</h2><p clas
  $('p-ask').innerHTML=h;var i=$('aq');if(i)i.onkeydown=function(e){if(e.key==='Enter')run(i.value)}};
 function run(q){AQ=q;AR=ask(q);if(!AR)AR={T:[],R:[]};renAsk()}
 $('p-ask').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='ago')run($('aq').value);else if(b.dataset.q)run(b.dataset.q)};
+/* ---- Practice quiz (made from the notes) ---- */
+var QZ=null,QU=-2,QM='';
+function mkQuiz(ui,n){var pool=[],ids=ui<0?CDEV.S.d.units.map(function(x,i){return i}):[ui];ids.forEach(function(i){genCards(i).forEach(function(c){if(c.b.length>=12&&c.b.length<=150)pool.push(c)})});if(pool.length<4)return null;shuf(pool);
+ var qs=pool.slice(0,Math.min(n,pool.length)).map(function(c){var wr=shuf(pool.filter(function(x){return x.b!==c.b&&x.u===c.u})).slice(0,3);if(wr.length<3)wr=shuf(pool.filter(function(x){return x.b!==c.b})).slice(0,3);var o=shuf([c.b].concat(wr.map(function(x){return x.b})));return{q:c.f,o:o,a:o.indexOf(c.b),s:c.s}});return{qs:qs,i:0,sc:0,ans:null,done:false}}
+window.renQuiz=function(){initSU();if(QU===-2)QU=SU;
+ var h='<div class="card"><h2>Practice quiz</h2><p class="hint">Questions are made automatically from your notes. Pick a unit and start.</p><div class="row"><select id="qu"><option value="-1"'+(QU<0?' selected':'')+'>All units (mixed)</option>'+unitsSel(QU)+'</select><label>Questions<input id="qn" type="number" min="3" max="30" value="10"></label><button class="pri" id="qgo">Start quiz</button></div>'+(QM?'<div class="hint">'+E(QM)+'</div>':'')+'</div>';
+ if(QZ){var q=QZ.qs[QZ.i];
+  if(QZ.done){var pc=Math.round(QZ.sc/QZ.qs.length*100);h+='<div class="card" style="margin-top:14px;text-align:center"><h2>Quiz finished</h2><div class="tm">'+QZ.sc+' / '+QZ.qs.length+'</div><p>'+pc+'%. '+(pc>=80?'Excellent work!':pc>=50?'Good effort. Review the notes you missed and try again.':'Keep revising: read the notes, then retake the quiz.')+'</p><button class="pri" id="qgo">Try a new quiz</button></div>'}
+  else{h+='<div class="card" style="margin-top:14px"><div class="hint">Question '+(QZ.i+1)+' of '+QZ.qs.length+' &middot; Score '+QZ.sc+'</div><div class="fq" style="text-align:left">'+E(q.q)+'</div>'+q.o.map(function(o,i){var cl=QZ.ans===null?'':(i===q.a?' ok':(i===QZ.ans?' bad':''));return'<button class="qo'+cl+'" data-i="'+i+'">'+E(o)+'</button>'}).join('')+(QZ.ans!==null?'<div class="hint">'+(QZ.ans===q.a?'Correct.':'Not quite. The correct answer is highlighted.')+' Source: '+E(q.s)+'</div><button class="pri" id="qnx" style="margin-top:8px">'+(QZ.i+1>=QZ.qs.length?'See results':'Next question')+'</button>':'')+'</div>'}}
+ $('p-quiz').innerHTML=h};
+$('p-quiz').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='qgo'){QU=+$('qu').value;var n=Math.max(3,Math.min(30,+$('qn').value||10));QZ=mkQuiz(QU,n);QM=QZ?'':'There are not enough notes in that unit to make a quiz yet.'}
+ else if(b.classList.contains('qo')&&QZ&&QZ.ans===null){QZ.ans=+b.dataset.i;if(QZ.ans===QZ.qs[QZ.i].a)QZ.sc++}
+ else if(b.id==='qnx'){QZ.i++;QZ.ans=null;if(QZ.i>=QZ.qs.length){QZ.i=QZ.qs.length-1;QZ.done=true}}
+ renQuiz()};
+/* ---- Exam countdown + today's classes (Home) ---- */
+function dd(s){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(s+'T00:00:00')-t)/86400000)}
+window.examHTML=function(){var S=CDEV.S.d,R=RV(),ex=S.deadlines.filter(function(d){return d.type==='Exam'&&dd(d.date)>=0}).sort(function(a,b){return a.date<b.date?-1:1});if(!ex.length)return'';
+ return'<div class="card" style="margin-bottom:14px"><h2>Exam countdown</h2>'+ex.map(function(d){var n=dd(d.date),k=R.cards.filter(function(c){return c.u===d.unit}).length,pl=k?'Your deck has '+k+' cards. Aim for about '+Math.ceil(k/Math.max(1,n-1))+' a day.':'No flashcards yet. Open Revise and generate some.';return'<div class="dl"><span>'+E((S.units[d.unit]||{}).name||'')+' &middot; '+E(d.date)+'<small>'+pl+'</small></span><b class="'+(n<=7?'soon':'')+'">'+(n===0?'Today':n+' day'+(n===1?'':'s'))+'</b></div>'}).join('')+'</div>'};
+window.todayHTML=function(){var L=TT(),dow=(new Date().getDay()+6)%7,off=ld('cdev-aloff-'+reg(),{}),rows=L.filter(function(x){return x.d===dow}).sort(function(a,b){return a.s<b.s?-1:1});
+ return'<div class="card" style="margin-bottom:14px"><h2>Today\'s classes</h2>'+(rows.map(function(x){var k=x.u+'|'+x.d+'|'+x.s;return'<div class="dl"><span>'+E(x.s)+' - '+E(x.e)+' &middot; '+E(x.u)+'<small>'+E(x.r||'')+'</small></span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="alt" style="width:auto" data-k="'+E(k)+'"'+(off[k]?'':' checked')+'>alarm</label></div>'}).join('')||'<div class="empty">No classes added for today. Add them in the Timetable tab.</div>')+'<div class="hint">Alarms ring 20 minutes before each class while the app is open.</div></div>'};
+$('p-home').addEventListener('change',function(e){var c=e.target.closest('.alt');if(!c)return;var o=ld('cdev-aloff-'+reg(),{});if(c.checked)delete o[c.dataset.k];else o[c.dataset.k]=1;sv('cdev-aloff-'+reg(),o)});
 if(window.CDEV)CDEV.renderHome();
 })();

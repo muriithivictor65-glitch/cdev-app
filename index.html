@@ -15,7 +15,7 @@
 <button class="pri" id="gsub">Log in</button><div id="gmsg"></div></div></div>
 <div id="warn" hidden style="background:var(--warn);color:#fff;padding:8px 16px;text-align:center">Storage is full or blocked, so your latest change may not be saved.</div>
 <header><h1>CDEV/24YR3 S1</h1><p>Course notes, deadlines and resources by unit</p><button id="out" hidden>Log out</button><button id="inst" hidden style="position:absolute;bottom:10px;left:16px;background:#fff;color:#c2571a;border:0;border-radius:99px;padding:5px 14px;font-weight:700">Install app</button><button id="theme">🌓 Theme</button><div id="who"></div></header>
-<div class="tabs"><button data-t="home" class="on">Home</button><button data-t="notes">Notes</button><button data-t="dead">Deadlines</button><button data-t="res">Resources</button><button data-t="rev">Revise</button><button data-t="tt">Timetable</button><button data-t="ask">Ask</button><button data-t="adm">Admin</button></div>
+<div class="tabs"><button data-t="home" class="on">Home</button><button data-t="notes">Notes</button><button data-t="dead">Deadlines</button><button data-t="res">Library</button><button data-t="rev">Revise</button><button data-t="quiz">Quiz</button><button data-t="tt">Timetable</button><button data-t="ask">Ask</button><button data-t="adm">Admin</button></div>
 <div id="alarm" hidden class="remind alarm"></div>
 <div id="remind" hidden class="remind"></div>
 <div class="wrap">
@@ -42,10 +42,10 @@
   <div class="row" style="margin-top:10px"><input id="dq" placeholder="Search deadlines…"><select id="dfu"></select><select id="dfp"><option value="">All dates</option><option value="up">Upcoming only</option><option value="past">Overdue only</option></select></div><div class="hint" id="dcount"></div><div id="dlist"></div>
 </section>
 <section id="p-rev" hidden></section><section id="p-tt" hidden></section><section id="p-adm" hidden class="card"></section>
-<section id="p-ask" hidden></section>
+<section id="p-ask" hidden></section><section id="p-quiz" hidden></section>
 <section id="p-res" hidden class="card"><div class="admnote">&#128274; Only class admins can add resources. New ones appear here after the admins publish them.</div>
-  <div class="row"><input id="rt" placeholder="Title"><input id="rl" placeholder="Link (https://…)"><select id="ru"></select><button class="pri" id="radd">Add</button></div>
-  <div class="row" style="margin-top:10px"><input id="rq" placeholder="Search resources…"><select id="rfu"></select></div><div class="hint" id="rcount"></div><div id="rlist"></div>
+  <div class="row"><input id="rt" placeholder="Title"><input id="rl" placeholder="Link (https://…)"><select id="rk"><option>Past paper</option><option>Assignment</option><option>Video</option><option>Reading</option></select><select id="ru"></select><button class="pri" id="radd">Add</button></div>
+  <div class="row" style="margin-top:10px"><input id="rq" placeholder="Search resources…"><select id="rfu"></select></div><div id="rchips"></div><div class="hint" id="rcount"></div><div id="rlist"></div>
 </section>
 </div>
 <script src="official.js"></script>
